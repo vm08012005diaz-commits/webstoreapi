@@ -3,6 +3,8 @@ dist/
 .env
 .env.docker
 .env.runtime
+.env.*
+!.env.example
 coverage/
 generated_prisma/
 *.log
