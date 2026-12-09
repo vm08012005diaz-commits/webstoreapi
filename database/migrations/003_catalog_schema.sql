@@ -1,0 +1,1 @@
+-- Catalog schema migration reserved for categories and product classification.

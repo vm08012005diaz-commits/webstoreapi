@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Catálogo y carrito de TiendaWeb" />
+    <title>TiendaWeb</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">T</span>
+        <span>TiendaWeb</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#productos">Productos</a>
+        <button id="account-button" class="link-button" type="button">Iniciar sesión</button>
+        <button id="cart-button" class="cart-button" type="button" aria-label="Abrir carrito">
+          Carrito <span id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Compra fácil y segura</p>
+          <h1>Encuentra lo que necesitas en un solo lugar.</h1>
+          <p>Explora nuestro catálogo, inicia sesión y guarda tus productos en el carrito.</p>
+          <a class="primary-button" href="#productos">Ver productos</a>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <span>Ofertas</span>
+          <strong>Productos para cada día</strong>
+          <small>Catálogo actualizado</small>
+        </div>
+      </section>
+
+      <section id="productos" class="products-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h2>Nuestros productos</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Buscar productos</span>
+            <input id="search-input" type="search" placeholder="Buscar producto" />
+          </label>
+        </div>
+        <div id="products-grid" class="products-grid" aria-live="polite">
+          <p class="empty-state">Cargando productos...</p>
+        </div>
+      </section>
+    </main>
+
+    <aside id="cart-panel" class="cart-panel" aria-hidden="true" aria-label="Carrito de compras">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Tu compra</p>
+          <h2>Carrito</h2>
+        </div>
+        <button id="close-cart" class="icon-button" type="button" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-state">Inicia sesión para ver tu carrito.</p>
+      </div>
+      <div class="cart-summary">
+        <span>Total</span>
+        <strong id="cart-total">L 0.00</strong>
+      </div>
+    </aside>
+    <div id="overlay" class="overlay" hidden></div>
+
+    <dialog id="auth-dialog" class="auth-dialog">
+      <button id="close-auth" class="icon-button close-dialog" type="button" aria-label="Cerrar">×</button>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" type="button" data-tab="login">Iniciar sesión</button>
+        <button class="auth-tab" type="button" data-tab="register">Crear cuenta</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div>
+          <p class="eyebrow">Bienvenido</p>
+          <h2>Inicia sesión</h2>
+        </div>
+        <label>Correo electrónico<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="primary-button" type="submit">Entrar</button>
+      </form>
+
+      <form id="register-form" class="auth-form" hidden>
+        <div>
+          <p class="eyebrow">Nuevo cliente</p>
+          <h2>Crea tu cuenta</h2>
+        </div>
+        <div class="form-row">
+          <label>Nombre<input name="first_name" autocomplete="given-name" required minlength="2" /></label>
+          <label>Apellido<input name="last_name" autocomplete="family-name" required minlength="2" /></label>
+        </div>
+        <label>Correo electrónico<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Teléfono<input name="phone" type="tel" autocomplete="tel" /></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="new-password" required minlength="12" /></label>
+        <small>Usa al menos 12 caracteres.</small>
+        <button class="primary-button" type="submit">Registrarme</button>
+      </form>
+      <p id="auth-message" class="form-message" role="alert"></p>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
